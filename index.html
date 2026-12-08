@@ -16,8 +16,9 @@ button.alt,.t{background:var(--cd);color:var(--ink)}button:disabled{opacity:.55}
 button:focus-visible,input:focus-visible{outline:4px solid var(--bad);outline-offset:2px}
 .p{width:100%}.ch{display:block;width:100%;text-align:left}
 .t{min-height:0;min-width:0;padding:0 4px;margin:0;border:0;border-bottom:2px dotted var(--ln);border-radius:0;font-weight:400}
-.bar{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
-.bar span{flex:1;min-width:90px;background:var(--cd);border:2px solid var(--ln);border-radius:14px;padding:2px 8px;text-align:center;font-size:.8em}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.st button{margin:0;padding:6px 4px;font-size:.85em}
+.bar span{display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;background:var(--cd);border:2px solid var(--ln);border-radius:14px;padding:4px 6px;text-align:center;font-size:.82em;font-weight:700;white-space:nowrap}
 .r{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--ln);padding:4px 0}
 .w{color:var(--bad);font-weight:700}.ok{color:var(--ok);font-weight:700}
 input[type=range]{width:100%;height:36px;accent-color:var(--ac)}
@@ -94,7 +95,7 @@ if(s==4){const m=MG[S.day];h+=`<div class=c><h2>🎮 ${m[0]}</h2>`;if(!S.mgs)h+=
 if(s==5){const r=S.rep;h+=`<div class=c><h2>🌙 Day ${S.day+1} close</h2><table>${r.lines.map(l=>`<tr><td>${l[0]}</td><td>${F(l[1])}</td></tr>`).join("")}<tr><td><b>Profit</b></td><td><b>${F(r.profit)}</b></td></tr></table><p>Satisfaction ${r.ds>=0?"+":""}${r.ds.toFixed(1)}, morale ${r.dm>=0?"+":""}${r.dm}. ${r.tip}</p><p>Wages were ${Math.round(r.wages/(r.rev+r.fb||1)*100)}% of revenue (${T("Labour cost %")}).</p></div>`}
 if(s==6){const m=mor(),a=S.cash>TARGET,b=S.sat>=80,c=m>=70,w=a&&b&&c;h+=`<div class=c><h2>${w?"🏆 You win!":"😅 Not this time"}</h2><p>${a?"✔":"✖"} Profit ${F(S.cash)} (target ${F(TARGET)})<br>${b?"✔":"✖"} Satisfaction ${Math.round(S.sat)}% (need 80%)<br>${c?"✔":"✖"} Morale ${m}% (need 70%)</p><p>All three must pass; one strong score cannot cover another.</p><h3>Assessment</h3><p>${a?"Strength: you priced and controlled costs well.":"Weakness: profit fell short. Review pricing against demand and avoid unneeded staff."} ${b?"Guests loved their stay.":"Guest service lagged: check understaffed shifts and complaints."} ${c?"The team feels respected.":"Morale was low: watch tiredness, rest days and fairness."}</p><h3>Your key decisions</h3><p>${S.log.join("<br>")}</p><button class=p onclick=newGame()>Play again</button></div>`}
 const last=s==5&&S.day==9;if(s<6){const lbl=s==2&&warn().length&&!S.ack?"Continue (check warnings)":s==5?(last?"See final result":"Start next day"):s==4?(S.mgs==2?"Close the day":""):s==3?(S.ch<0?"":"Continue"):"Continue";if(lbl)h+=`<button class="p" onclick=go()>${lbl} →</button>`}
-h+=`<div class=c><button class=alt onclick=fs() aria-label="Change text size">Aa Text size</button><button class=alt onclick=th()>Dark/Light</button><button class=alt onclick=gl()>📖 Glossary</button></div>`;$("#app").innerHTML=h;if(!q)scrollTo(0,0)}
+h+=`<div class="c st"><button class=alt onclick=fs() aria-label="Change text size">Aa Text size</button><button class=alt onclick=th()>Dark/Light</button><button class=alt onclick=gl()>📖 Glossary</button></div>`;$("#app").innerHTML=h;if(!q)scrollTo(0,0)}
 function cyc(i){const s=S.staff[i];s.sh=s.sh==2?-1:s.sh+1;s.why="Manual change by you.";S.ack=0;R(1);save()}
 function coach(i){const s=S.staff[i];s.co=1;s.mood=cl(s.mood+8);S.td.train+=60;R(1);save()}
 function pick(i){const c=EV[S.evts[S.day]][2][i];S.td.ev+=c[1];S.sat=cl(S.sat+c[2]);S.staff.forEach(s=>s.mood=cl(s.mood+c[3]));S.ch=i;S.log.push(`Day ${S.day+1}: ${EV[S.evts[S.day]][0]}: ${c[0]}`);R();save()}
